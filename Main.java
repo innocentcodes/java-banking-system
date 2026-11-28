@@ -1,0 +1,96 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+        ArrayList<String> transactions = new ArrayList<>();
+
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine();
+        System.out.println("Hello, " + name + "! Welcome to our Bank");
+
+        System.out.print("Enter your Initial deposit: ");
+        double balance = scanner.nextDouble();
+
+        System.out.print("Enter amount to deposit: ");
+        double deposit = scanner.nextDouble();
+        double firstDeposit = balance;
+        // Menu Section
+        int choice = 0;
+        while (choice !=5) {
+            System.out.println("WELCOME TO EBUBE BANK");
+            System.out.println("1. Check Balance");
+            System.out.println("2. Deposit Money");
+            System.out.println("3. Withdraw Money");
+            System.out.println("4. Transaction History");
+            System.out.println("5. Exit");
+
+            System.out.println("Choose an option");
+            choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1: 
+                System.out.println("Checking account balance");
+                System.out.println("Current balance: " + balance);
+                break;
+
+                case 2:
+                // Validating deposit
+                System.out.println("Enter deposit amount");
+                double depositAmount = scanner.nextDouble();
+                if (depositAmount > 0) {
+                    balance = balance + depositAmount;
+                     System.out.println("Deposit Successful");
+                     transactions.add("Deposit: " + depositAmount);
+                    System.out.println("New balance: " + balance);
+                } else {
+                    System.out.println("Add more money joor");
+                }
+                break;
+
+                case 3: 
+                System.out.println("Enter withdrawal amount");
+                double amount = scanner.nextDouble();
+                // Checks if the user is trying to reap more than he/she sows and validating withdrawals
+                if (amount <= 0) {
+                    System.out.println("error");
+                } else if (amount > balance) {
+                    System.out.println("Insufficient Ego");
+                } else {
+                  balance = balance - amount;
+                  System.out.println("Transaction Successful");
+                  transactions.add("Withdrawal: " + amount);
+                  System.out.println("Remaining balance: " + balance);
+
+                }
+                break;
+
+                case 4:
+                // Transaction History
+                System.out.println("Transaction History");
+
+                for (String transaction : transactions) {
+                    System.out.println(transaction);
+                }  
+                break;
+                // EXIT
+                case 5:
+                System.out.println("Thanks for banking with EBUBE BANK, we wish to see you again");
+                break;
+
+            }
+        }
+        scanner.close();
+
+
+        
+
+        System.out.println("Account Holder: " + name);
+        System.out.println("Initial Balance: " + firstDeposit);
+        System.out.println("Updated Additional Deposit: " + deposit);
+        System.out.println("Updated Balance: " + balance);
+        
+    }
+}
